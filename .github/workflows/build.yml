@@ -1,0 +1,23 @@
+name: Compilar mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.9.4
+      - run: unzip -o projeto.zip -d projeto
+      - run: gradle build --stacktrace
+        working-directory: projeto
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mod
+          path: projeto/build/libs/*.jar
